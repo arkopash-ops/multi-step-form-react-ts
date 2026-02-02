@@ -70,6 +70,7 @@ const Step1UserBasic: React.FC<Step1UserBasicProps> = ({ data, onChange, onNext 
                     <label className="form-label">Full Name</label>
                     <input
                         type="text"
+                        placeholder="Your Full Name"
                         className={`form-control ${errors.fullName ? "is-invalid" : ""}`}
                         name="fullName"
                         value={data.fullName}
@@ -83,6 +84,7 @@ const Step1UserBasic: React.FC<Step1UserBasicProps> = ({ data, onChange, onNext 
                     <label className="form-label">Email Address</label>
                     <input
                         type="email"
+                        placeholder="Your E-mail"
                         className={`form-control ${errors.email ? "is-invalid" : ""}`}
                         name="email"
                         value={data.email}
@@ -96,6 +98,7 @@ const Step1UserBasic: React.FC<Step1UserBasicProps> = ({ data, onChange, onNext 
                     <label className="form-label">Mobile Number</label>
                     <input
                         type="tel"
+                        placeholder="Your Mobile No."
                         className={`form-control ${errors.mobile ? "is-invalid" : ""}`}
                         name="mobile"
                         value={data.mobile}
@@ -109,6 +112,7 @@ const Step1UserBasic: React.FC<Step1UserBasicProps> = ({ data, onChange, onNext 
                     <label className="form-label">Country / Region</label>
                     <input
                         type="text"
+                        placeholder="YOur Country"
                         className={`form-control ${errors.country ? "is-invalid" : ""}`}
                         name="country"
                         value={data.country}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import FileUpload from '../component/FileUpload';
 
 export interface UserKYCData {
     dob: string,
@@ -73,8 +74,8 @@ const Step2KYC: React.FC<Step2KYCProps> = ({ data, onChange, onNext }) => {
 
             if (!mimeTypes.includes(data.document.type)) {
                 newErrors.document = "File must be JPG, PNG or PDF";
-            } else if (data.document.size > 2 * 1024 * 1024) {
-                newErrors.document = "File must be under 2MB";
+            } else if (data.document.size > 1 * 1024 * 1024) {
+                newErrors.document = "File must be under 1MB";
             }
         }
 
@@ -87,10 +88,9 @@ const Step2KYC: React.FC<Step2KYCProps> = ({ data, onChange, onNext }) => {
 
         if (!data.address.zip) {
             newErrors.address.zip = "Zip is required.";
-        } else if(!/^\d{6}$/.test(data.address.zip)) {
+        } else if (!/^\d{6}$/.test(data.address.zip)) {
             newErrors.address.zip = "Zip must be 6 digits.";
         }
-
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -139,19 +139,16 @@ const Step2KYC: React.FC<Step2KYCProps> = ({ data, onChange, onNext }) => {
 
                 {/* Upload ID Document */}
                 <div className="col-12">
-                    <label className="form-label">Upload ID Document</label>
-                    <input
-                        type="file"
-                        className={`form-control ${errors.document ? "is-invalid" : ""}`}
-                        name="document"
+                    <FileUpload
+                        label="Upload ID Document"
+                        value={data.document}
                         accept=".jpg, .jpeg, .png, .pdf"
-                        onChange={(e) => {
-                            const file = e.target.files?.[0] || null;
+                        error={errors.document}
+                        onChange={(file) => {
                             onChange({ ...data, document: file });
                             setErrors(prev => ({ ...prev, document: undefined }));
                         }}
                     />
-                    <div className="invalid-feedback">{errors.document}</div>
                 </div>
 
                 {/* Address */}
