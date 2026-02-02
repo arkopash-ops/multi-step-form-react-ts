@@ -24,7 +24,7 @@ const Step5WalletSecurity: React.FC<Step5WalletSecurityProps> = ({ data, onChang
     const [errors, setErrors] = useState<FormErrors>({});
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const target = e.target as HTMLInputElement; // cast to HTMLInputElement
+        const target = e.target as HTMLInputElement;
         const { name, type, value, checked } = target;
 
         if (type === 'checkbox') {
