@@ -26,34 +26,47 @@ const Step1UserBasic: React.FC<Step1UserBasicProps> = ({ data, onChange, onNext 
     const [errors, setErrors] = useState<FormErrors>({});
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const { name, value } = e.target;
-        onChange({ ...data, [name]: value });
-        setErrors(prev => ({ ...prev, [name]: undefined }));
+        onChange({ ...data, [e.target.name]: e.target.value });
+        setErrors(prev => ({ ...prev, [e.target.name]: undefined }));
     };
 
     const validateForm = (): boolean => {
+        let isValid = true;
         const newErrors: FormErrors = {};
 
-        if (!data.fullName.trim()) newErrors.fullName = "Full name is required.";
+        if (!data.fullName.trim()) {
+            newErrors.fullName = "Full name is required.";
+            isValid = false;
+        }
 
         if (!data.email) {
             newErrors.email = "Email is required.";
+            isValid = false;
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
             newErrors.email = "Invalid email format.";
+            isValid = false;
         }
 
         if (!data.mobile) {
             newErrors.mobile = "Mobile number is required.";
+            isValid = false;
         } else if (!/^\d{10}$/.test(data.mobile)) {
             newErrors.mobile = "Mobile number must be 10 digits.";
+            isValid = false;
         }
 
-        if (!data.country.trim()) newErrors.country = "Country is required.";
+        if (!data.country.trim()) {
+            newErrors.country = "Country is required.";
+            isValid = false;
+        }
 
-        if (!data.currency) newErrors.currency = "Currency is required. ";
+        if (!data.currency) {
+            newErrors.currency = "Currency is required. ";
+            isValid = false;
+        }
 
         setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
+        return isValid;
     };
 
     const handleSaveAndNext = () => {
@@ -99,6 +112,7 @@ const Step1UserBasic: React.FC<Step1UserBasicProps> = ({ data, onChange, onNext 
                     <input
                         type="tel"
                         placeholder="Your Mobile No."
+                        inputMode="numeric"
                         className={`form-control ${errors.mobile ? "is-invalid" : ""}`}
                         name="mobile"
                         value={data.mobile}
@@ -112,7 +126,7 @@ const Step1UserBasic: React.FC<Step1UserBasicProps> = ({ data, onChange, onNext 
                     <label className="form-label">Country / Region</label>
                     <input
                         type="text"
-                        placeholder="YOur Country"
+                        placeholder="Your Country"
                         className={`form-control ${errors.country ? "is-invalid" : ""}`}
                         name="country"
                         value={data.country}

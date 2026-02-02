@@ -23,8 +23,10 @@ const FileUpload: React.FC<Props> = ({
     }, [value]);
 
     useEffect(() => {
+        if (!previewUrl) return;
+
         return () => {
-            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            URL.revokeObjectURL(previewUrl);
         };
     }, [previewUrl]);
 

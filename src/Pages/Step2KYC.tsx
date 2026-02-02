@@ -51,50 +51,81 @@ const Step2KYC: React.FC<Step2KYCProps> = ({ data, onChange, onNext }) => {
         }
     };
 
-
     const validateForm = (): boolean => {
+        let isValid = true;
         const newErrors: FormErrors = {};
+        const addressErrors: FormErrors["address"] = {};
 
+        // DOB
         if (!data.dob) {
             newErrors.dob = "Date of birth is required.";
+            isValid = false;
         } else {
-            const age = new Date().getFullYear() - new Date(data.dob).getFullYear();
+            const dob = new Date(data.dob);
+            const today = new Date();
+
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
 
             if (age < 18) {
                 newErrors.dob = "You must be 18+.";
+                isValid = false;
             }
         }
 
-        if (!data.idProof) newErrors.idProof = "ID Proof is required.";
+        // ID Proof
+        if (!data.idProof) {
+            newErrors.idProof = "ID Proof is required.";
+            isValid = false;
+        }
 
+        // Document
         if (!data.document) {
-            newErrors.document = "Upload ID document for proof."
+            newErrors.document = "Upload ID document for proof.";
+            isValid = false;
         } else {
             const mimeTypes = ["image/jpeg", "image/png", "application/pdf"];
-
             if (!mimeTypes.includes(data.document.type)) {
                 newErrors.document = "File must be JPG, PNG or PDF";
-            } else if (data.document.size > 1 * 1024 * 1024) {
+                isValid = false;
+            } else if (data.document.size > 1024 * 1024) {
                 newErrors.document = "File must be under 1MB";
+                isValid = false;
             }
         }
 
-        newErrors.address = newErrors.address || {};
-        if (!data.address.street) newErrors.address.street = "Street Address is required.";
-
-        if (!data.address.city) newErrors.address.city = "City is required.";
-
-        if (!data.address.state) newErrors.address.state = "State is required.";
-
+        // Address
+        if (!data.address.street) {
+            addressErrors.street = "Street Address is required.";
+            isValid = false;
+        }
+        if (!data.address.city) {
+            addressErrors.city = "City is required.";
+            isValid = false;
+        }
+        if (!data.address.state) {
+            addressErrors.state = "State is required.";
+            isValid = false;
+        }
         if (!data.address.zip) {
-            newErrors.address.zip = "Zip is required.";
+            addressErrors.zip = "Zip is required.";
+            isValid = false;
         } else if (!/^\d{6}$/.test(data.address.zip)) {
-            newErrors.address.zip = "Zip must be 6 digits.";
+            addressErrors.zip = "Zip must be 6 digits.";
+            isValid = false;
+        }
+
+        if (Object.keys(addressErrors).length > 0) {
+            newErrors.address = addressErrors;
         }
 
         setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    }
+        return isValid;
+    };
+
 
     const handleSaveAndNext = () => {
         if (!validateForm()) return;
